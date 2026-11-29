@@ -1,9 +1,9 @@
 // Calc Kade — Order Desk: keeps the app opening without internet. Data sync is done by Firebase.
-const CACHE = "calkade-desk-v1";
+const CACHE = "calkade-v3";
 const SHELL = ["./","index.html","app.js","config.js","firebase-bundle.js","logo.png","logo-dark.png","icon.png","manifest.webmanifest",
   "icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png",
-  "fonts/space-grotesk-latin-400-normal.woff2","fonts/space-grotesk-latin-500-normal.woff2","fonts/space-grotesk-latin-600-normal.woff2","fonts/space-grotesk-latin-700-normal.woff2",
-  "fonts/jetbrains-mono-latin-400-normal.woff2","fonts/jetbrains-mono-latin-600-normal.woff2","fonts/DSEG7Classic-Bold.woff2","fonts/DSEG14Classic-Bold.woff2",
+  "fonts/inter-latin-400-normal.woff2","fonts/inter-latin-500-normal.woff2","fonts/inter-latin-600-normal.woff2","fonts/inter-latin-700-normal.woff2",
+  "fonts/jetbrains-mono-latin-600-normal.woff2",
   "fonts/noto-sans-sinhala-sinhala-400-normal.woff2","fonts/noto-sans-sinhala-sinhala-600-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
