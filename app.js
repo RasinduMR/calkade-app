@@ -179,7 +179,7 @@ function normalize() {
 
 /* ================= business maths ================= */
 const product = id => DB.products.find(p => p.id === id);
-const products = all => [...DB.products].filter(p => all || p.active !== false).sort((a, b) => num(a.sort) - num(b.sort));
+const products = all => [...DB.products].filter(p => all || p.active !== false).sort((a, b) => num(a.price) - num(b.price) || String(a.name).localeCompare(String(b.name)));
 const orderNo = o => "CK-" + o.no;
 const lineCost = l => { const p = product(l.productId); return num(l.cost) > 0 ? num(l.cost) : (p ? num(p.cost) : 0); };
 const units = o => (o.items || []).reduce((a, l) => a + num(l.qty), 0);
