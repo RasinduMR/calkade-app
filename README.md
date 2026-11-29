@@ -1,7 +1,6 @@
-# කැල් Kade Manager
+# Calc Kade — Order Desk
 
-Orders, stock, quotations and profit for කැල් Kade (Casio scientific calculators, Matara) — works on Android, iPhone and laptops.
+Orders, shelf stock, cashbook and customers for කැල් Kade (Casio scientific calculators, Matara).
+Works on Android, iPhone and laptops — open https://rasindumr.github.io/calkade-app/ and add it to the home screen.
 
-Open the app: https://rasindumr.github.io/calkade-app/
-
-Data is kept in the shop's Firebase project and is only readable by the shop login.
+Data is kept in the shop's Firebase project and only the shop login can read it.
